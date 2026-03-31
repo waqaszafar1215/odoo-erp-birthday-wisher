@@ -1,492 +1,223 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Customer Birthday Wisher – Odoo Circle</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-  :root {
-    --cake:    #FF6B6B;
-    --gold:    #FFB347;
-    --deep:    #1A0A2E;
-    --card:    #ffffff;
-    --soft:    #FFF6F0;
-    --text:    #2D1B4E;
-    --muted:   #8B7AA0;
-    --accent:  #875A7B;
-  }
+<section style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #2D1B4E; background: #FFF6F0; margin: 0; padding: 0;">
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--soft);
-    color: var(--text);
-    overflow-x: hidden;
-  }
-
-  /* ── HERO ── */
-  .hero {
-    background: linear-gradient(135deg, var(--deep) 0%, #3B1F6B 60%, #6B2D5E 100%);
-    padding: 70px 40px 80px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 30%, rgba(255,107,107,.18) 0%, transparent 60%),
-                radial-gradient(ellipse at 20% 80%, rgba(255,179,71,.12) 0%, transparent 50%);
-  }
-  .confetti {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    pointer-events: none; overflow: hidden;
-  }
-  .confetti span {
-    position: absolute;
-    width: 8px; height: 8px;
-    border-radius: 2px;
-    animation: fall linear infinite;
-    opacity: 0;
-  }
-  @keyframes fall {
-    0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
-    100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
-  }
-
-  .badge {
-    display: inline-block;
-    background: rgba(255,179,71,.2);
-    border: 1px solid rgba(255,179,71,.5);
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    padding: 5px 16px;
-    border-radius: 20px;
-    margin-bottom: 22px;
-  }
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 6vw, 58px);
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 18px;
-    position: relative;
-  }
-  .hero h1 span { color: var(--gold); }
-  .hero p {
-    font-size: 17px;
-    color: rgba(255,255,255,.7);
-    max-width: 520px;
-    margin: 0 auto 36px;
-    line-height: 1.7;
-    position: relative;
-  }
-  .hero-pills {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    justify-content: center; position: relative;
-  }
-  .pill {
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    color: #fff;
-    padding: 7px 18px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 400;
-  }
-  .pill-icon { margin-right: 6px; }
-
-  /* ── SECTION ── */
-  .section { padding: 64px 40px; max-width: 900px; margin: 0 auto; }
-  .section-label {
-    font-size: 11px; font-weight: 500; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
-  }
-  .section h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(24px, 4vw, 36px);
-    font-weight: 700; color: var(--deep); margin-bottom: 14px;
-  }
-  .section p { color: var(--muted); font-size: 15px; line-height: 1.75; max-width: 640px; }
-
-  /* ── FEATURES GRID ── */
-  .features {
-    background: var(--card);
-    border-top: 1px solid #F0E8F5;
-    border-bottom: 1px solid #F0E8F5;
-  }
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 28px; margin-top: 40px;
-  }
-  .feat-card {
-    background: var(--soft);
-    border: 1px solid #F0E8F5;
-    border-radius: 16px;
-    padding: 28px 24px;
-    transition: transform .2s, box-shadow .2s;
-  }
-  .feat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px rgba(135,90,123,.12);
-  }
-  .feat-icon {
-    width: 48px; height: 48px;
-    background: linear-gradient(135deg, var(--cake), var(--gold));
-    border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; margin-bottom: 16px;
-  }
-  .feat-card h3 { font-size: 16px; font-weight: 500; color: var(--deep); margin-bottom: 8px; }
-  .feat-card p  { font-size: 13px; color: var(--muted); line-height: 1.65; }
-
-  /* ── SCREENSHOT MOCKUP ── */
-  .mockup-section { background: linear-gradient(180deg, var(--soft) 0%, #FFF0F8 100%); }
-  .mockup-wrap {
-    margin-top: 40px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(135,90,123,.18);
-    border: 1px solid #E8D5F0;
-  }
-  .mockup-bar {
-    background: #2D1B4E;
-    padding: 12px 20px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .dot { width: 12px; height: 12px; border-radius: 50%; }
-  .dot-r { background: #FF6B6B; }
-  .dot-y { background: #FFB347; }
-  .dot-g { background: #6BCB77; }
-  .mockup-title { color: rgba(255,255,255,.4); font-size: 12px; margin-left: 10px; }
-  .mockup-body {
-    background: #fff;
-    padding: 32px;
-  }
-  /* Fake Odoo list */
-  .odoo-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  .odoo-header h4 { font-size: 18px; color: var(--deep); font-weight: 500; }
-  .odoo-btn {
-    background: var(--accent); color: #fff;
-    border: none; padding: 8px 20px;
-    border-radius: 6px; font-size: 13px; cursor: default;
-  }
-  .odoo-table { width: 100%; border-collapse: collapse; }
-  .odoo-table th {
-    text-align: left; font-size: 11px; font-weight: 500;
-    color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
-    padding: 8px 12px; border-bottom: 2px solid #F0E8F5;
-  }
-  .odoo-table td {
-    padding: 12px 12px; font-size: 13px; color: var(--text);
-    border-bottom: 1px solid #F8F0FC;
-  }
-  .odoo-table tr:last-child td { border-bottom: none; }
-  .odoo-avatar {
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .av { width: 32px; height: 32px; border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0; }
-  .tag-today {
-    background: #FFF0F0; color: var(--cake);
-    border: 1px solid #FFCDD0;
-    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
-  }
-  .tag-soon {
-    background: #FFF8E8; color: #C87000;
-    border: 1px solid #FFE0A0;
-    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
-  }
-
-  /* ── EMAIL PREVIEW ── */
-  .email-preview {
-    max-width: 480px; margin: 40px auto 0;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 16px 48px rgba(135,90,123,.14);
-    overflow: hidden;
-    border: 1px solid #F0E8F5;
-  }
-  .email-header {
-    background: linear-gradient(135deg, #875A7B, #C05080);
-    padding: 28px 28px 24px; text-align: center;
-  }
-  .email-header .big-emoji { font-size: 52px; line-height: 1; }
-  .email-header h3 { color: #fff; font-family: 'Playfair Display', serif; font-size: 22px; margin-top: 10px; }
-  .email-body { padding: 28px; }
-  .email-body p { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
-  .email-body strong { color: var(--deep); }
-  .email-sig { border-top: 1px solid #F0E8F5; padding-top: 16px; margin-top: 8px; }
-  .email-sig p { font-size: 13px; margin-bottom: 4px; }
-
-  /* ── HOW IT WORKS ── */
-  .steps { counter-reset: step; margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
-  .step {
-    display: flex; align-items: flex-start; gap: 20px;
-    background: #fff; border: 1px solid #F0E8F5;
-    border-radius: 14px; padding: 22px 24px;
-    counter-increment: step;
-  }
-  .step-num {
-    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg, var(--cake), var(--gold));
-    color: #fff; font-weight: 700; font-size: 16px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .step h4 { font-size: 15px; font-weight: 500; color: var(--deep); margin-bottom: 5px; }
-  .step p  { font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-  /* ── FOOTER ── */
-  .footer {
-    background: var(--deep);
-    padding: 48px 40px;
-    text-align: center;
-  }
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 8px;
-  }
-  .footer-logo span { color: var(--gold); }
-  .footer p { color: rgba(255,255,255,.4); font-size: 13px; margin-bottom: 20px; }
-  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
-  .footer-links a { color: rgba(255,255,255,.5); font-size: 13px; text-decoration: none; }
-  .footer-links a:hover { color: var(--gold); }
-  .footer-copy { color: rgba(255,255,255,.2); font-size: 12px; margin-top: 28px; }
-
-  /* divider */
-  .divider { height: 1px; background: linear-gradient(90deg, transparent, #E8D5F0, transparent); margin: 0 40px; }
-</style>
-</head>
-<body>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="confetti" id="confetti"></div>
-
-  <div style="position:relative;">
-    <div class="badge">✦ By Odoo Circle</div>
-    <h1>Customer Birthday<br/><span>Wisher</span> 🎂</h1>
-    <p>Delight your customers on their special day with automated birthday greetings — straight from Odoo, zero effort.</p>
-    <div class="hero-pills">
-      <span class="pill"><span class="pill-icon">✓</span>Odoo 17 · 18 · 19</span>
-      <span class="pill"><span class="pill-icon">✓</span>Community &amp; Enterprise</span>
-      <span class="pill"><span class="pill-icon">✓</span>Auto Email Daily</span>
-      <span class="pill"><span class="pill-icon">✓</span>No Setup Required</span>
+  <!-- HERO -->
+  <div style="background: linear-gradient(135deg, #2D1B4E 0%, #3B1F6B 60%, #6B2D5E 100%); padding: 60px 40px; text-align: center;">
+    <div style="display: inline-block; background: rgba(255,179,71,.2); border: 1px solid rgba(255,179,71,.5); color: #FFB347; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 5px 18px; border-radius: 20px; margin-bottom: 20px;">
+      ✦ By Odoo Circle
+    </div>
+    <h1 style="font-size: 48px; font-weight: 800; color: #fff; margin: 0 0 16px; line-height: 1.15;">
+      Customer <span style="color: #FFB347;">Birthday</span> Wisher 🎂
+    </h1>
+    <p style="font-size: 17px; color: rgba(255,255,255,.72); max-width: 520px; margin: 0 auto 32px; line-height: 1.7;">
+      Delight your customers on their special day with automated birthday greetings — straight from Odoo, zero effort.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+      <span style="background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 7px 18px; border-radius: 30px; font-size: 13px;">✓ Odoo 17 · 18 · 19</span>
+      <span style="background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 7px 18px; border-radius: 30px; font-size: 13px;">✓ Community &amp; Enterprise</span>
+      <span style="background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 7px 18px; border-radius: 30px; font-size: 13px;">✓ Auto Email Daily</span>
+      <span style="background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 7px 18px; border-radius: 30px; font-size: 13px;">✓ No Setup Required</span>
     </div>
   </div>
-</div>
 
-<!-- FEATURES -->
-<div class="features">
-  <div class="section">
-    <div class="section-label">What You Get</div>
-    <h2>Everything you need to make customers feel special</h2>
-    <p>A lightweight, focused module — does one thing and does it beautifully.</p>
+  <!-- BANNER IMAGE -->
+  <div style="text-align: center; background: #1A0A2E; padding: 0;">
+    <img src="banner.png" alt="Customer Birthday Wisher Banner" style="width: 100%; max-width: 1024px; display: block; margin: 0 auto;"/>
+  </div>
 
-    <div class="features-grid">
-      <div class="feat-card">
-        <div class="feat-icon">🎂</div>
-        <h3>Birthday Field on Contacts</h3>
-        <p>A clean birthday date field added to every contact. Simple to fill in, easy to manage.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📋</div>
-        <h3>Today's Birthdays List</h3>
-        <p>Instantly see who has a birthday today from a dedicated menu under Contacts.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">📧</div>
-        <h3>Automated Email Greetings</h3>
-        <p>A cron job runs every morning and sends a warm, personalized birthday email automatically.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">✏️</div>
-        <h3>Editable Email Template</h3>
-        <p>Customize the birthday message to match your brand voice and offers at any time.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">🏢</div>
-        <h3>Multi-Company Ready</h3>
-        <p>Works cleanly across multiple companies. Each company sends from its own identity.</p>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon">⚡</div>
-        <h3>Zero Configuration</h3>
-        <p>Install and it works. The cron job is active immediately. No API keys, no settings page.</p>
-      </div>
+  <!-- FEATURES -->
+  <div style="background: #fff; padding: 60px 40px; border-top: 1px solid #F0E8F5; border-bottom: 1px solid #F0E8F5;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #875A7B; margin: 0 0 10px;">What You Get</p>
+      <h2 style="font-size: 32px; font-weight: 700; color: #2D1B4E; margin: 0 0 12px;">Everything you need to make customers feel special</h2>
+      <p style="color: #8B7AA0; font-size: 15px; margin: 0 0 36px;">A lightweight, focused module — does one thing and does it beautifully.</p>
+
+      <table style="width: 100%; border-collapse: separate; border-spacing: 16px;">
+        <tr>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top; width: 33%;">
+            <div style="font-size: 28px; margin-bottom: 12px;">🎂</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Birthday Field on Contacts</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">A clean birthday date field added to every contact. Simple to fill in, easy to manage.</div>
+          </td>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top; width: 33%;">
+            <div style="font-size: 28px; margin-bottom: 12px;">📋</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Today's Birthdays List</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">See who has a birthday today from a dedicated menu under Contacts — at a glance.</div>
+          </td>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top; width: 33%;">
+            <div style="font-size: 28px; margin-bottom: 12px;">📧</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Automated Email Greetings</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">A cron job runs every morning and sends a warm, personalized birthday email automatically.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top;">
+            <div style="font-size: 28px; margin-bottom: 12px;">✏️</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Editable Email Template</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Customize the birthday message to match your brand voice and offers at any time.</div>
+          </td>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top;">
+            <div style="font-size: 28px; margin-bottom: 12px;">🏢</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Multi-Company Ready</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Works cleanly across multiple companies. Each company sends from its own identity.</div>
+          </td>
+          <td style="background: #FFF6F0; border: 1px solid #F0E8F5; border-radius: 14px; padding: 24px; vertical-align: top;">
+            <div style="font-size: 28px; margin-bottom: 12px;">⚡</div>
+            <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 7px;">Zero Configuration</div>
+            <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Install and it works. The cron job is active immediately. No API keys, no settings page.</div>
+          </td>
+        </tr>
+      </table>
     </div>
   </div>
-</div>
 
-<div class="divider"></div>
+  <!-- SCREENSHOT MOCKUP -->
+  <div style="background: #FFF6F0; padding: 60px 40px;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #875A7B; margin: 0 0 10px;">Live Preview</p>
+      <h2 style="font-size: 32px; font-weight: 700; color: #2D1B4E; margin: 0 0 12px;">Today's Birthdays — at a glance</h2>
+      <p style="color: #8B7AA0; font-size: 15px; margin: 0 0 32px;">A clean list view inside Contacts shows you exactly who's celebrating today.</p>
 
-<!-- SCREENSHOT MOCKUP -->
-<div class="mockup-section">
-  <div class="section">
-    <div class="section-label">Live Preview</div>
-    <h2>Today's Birthdays — at a glance</h2>
-    <p>A clean list view inside Contacts shows you exactly who's celebrating today.</p>
-
-    <div class="mockup-wrap">
-      <div class="mockup-bar">
-        <div class="dot dot-r"></div>
-        <div class="dot dot-y"></div>
-        <div class="dot dot-g"></div>
-        <span class="mockup-title">Odoo · Contacts · Birthdays → Today's Birthdays</span>
-      </div>
-      <div class="mockup-body">
-        <div class="odoo-header">
-          <h4>🎂 Today's Birthdays</h4>
-          <button class="odoo-btn">Send Greetings</button>
+      <div style="border-radius: 16px; overflow: hidden; border: 1px solid #E8D5F0; box-shadow: 0 16px 48px rgba(135,90,123,.15);">
+        <div style="background: #2D1B4E; padding: 12px 18px;">
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #FF6B6B; display: inline-block; margin-right: 5px;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #FFB347; display: inline-block; margin-right: 5px;"></span>
+          <span style="width: 12px; height: 12px; border-radius: 50%; background: #6BCB77; display: inline-block; margin-right: 10px;"></span>
+          <span style="color: rgba(255,255,255,.35); font-size: 12px;">Odoo · Contacts · Birthdays → Today's Birthdays</span>
         </div>
-        <table class="odoo-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Mobile</th>
-              <th>Birthday</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><div class="odoo-avatar"><div class="av" style="background:#FF6B6B;">A</div>Ahmed Raza</div></td>
-              <td>ahmed@example.com</td>
-              <td>+92 300 1234567</td>
-              <td>Mar 31</td>
-              <td><span class="tag-today">🎂 Today</span></td>
-            </tr>
-            <tr>
-              <td><div class="odoo-avatar"><div class="av" style="background:#875A7B;">S</div>Sara Khan</div></td>
-              <td>sara@example.com</td>
-              <td>+92 321 9876543</td>
-              <td>Mar 31</td>
-              <td><span class="tag-today">🎂 Today</span></td>
-            </tr>
-            <tr>
-              <td><div class="odoo-avatar"><div class="av" style="background:#FFB347;">U</div>Usman Ali</div></td>
-              <td>usman@example.com</td>
-              <td>+92 333 5556677</td>
-              <td>Apr 2</td>
-              <td><span class="tag-soon">Coming Soon</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div style="background: #fff; padding: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+            <span style="font-size: 17px; font-weight: 600; color: #2D1B4E;">🎂 Today's Birthdays</span>
+            <span style="background: #875A7B; color: #fff; padding: 8px 20px; border-radius: 6px; font-size: 13px;">Send Greetings</span>
+          </div>
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 2px solid #F0E8F5;">
+                <th style="text-align: left; font-size: 11px; color: #8B7AA0; letter-spacing: 1px; text-transform: uppercase; padding: 8px 12px;">Name</th>
+                <th style="text-align: left; font-size: 11px; color: #8B7AA0; letter-spacing: 1px; text-transform: uppercase; padding: 8px 12px;">Email</th>
+                <th style="text-align: left; font-size: 11px; color: #8B7AA0; letter-spacing: 1px; text-transform: uppercase; padding: 8px 12px;">Birthday</th>
+                <th style="text-align: left; font-size: 11px; color: #8B7AA0; letter-spacing: 1px; text-transform: uppercase; padding: 8px 12px;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #F8F0FC;">
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">
+                  <span style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #FF6B6B; color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 30px; margin-right: 8px;">A</span>Ahmed Raza
+                </td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">ahmed@example.com</td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">Mar 31</td>
+                <td style="padding: 12px;"><span style="background: #FFF0F0; color: #FF6B6B; border: 1px solid #FFCDD0; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;">🎂 Today</span></td>
+              </tr>
+              <tr style="border-bottom: 1px solid #F8F0FC;">
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">
+                  <span style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #875A7B; color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 30px; margin-right: 8px;">S</span>Sara Khan
+                </td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">sara@example.com</td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">Mar 31</td>
+                <td style="padding: 12px;"><span style="background: #FFF0F0; color: #FF6B6B; border: 1px solid #FFCDD0; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;">🎂 Today</span></td>
+              </tr>
+              <tr>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">
+                  <span style="display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #FFB347; color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 30px; margin-right: 8px;">U</span>Usman Ali
+                </td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">usman@example.com</td>
+                <td style="padding: 12px; font-size: 13px; color: #2D1B4E;">Apr 2</td>
+                <td style="padding: 12px;"><span style="background: #FFF8E8; color: #C87000; border: 1px solid #FFE0A0; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;">Coming Soon</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="divider"></div>
+  <!-- EMAIL PREVIEW -->
+  <div style="background: #fff; padding: 60px 40px; border-top: 1px solid #F0E8F5;">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #875A7B; margin: 0 0 10px;">Email Preview</p>
+      <h2 style="font-size: 32px; font-weight: 700; color: #2D1B4E; margin: 0 0 12px;">A message they'll actually love reading</h2>
+      <p style="color: #8B7AA0; font-size: 15px; margin: 0 auto 36px; max-width: 540px;">Warm, personal, and on-brand — automatically sent every birthday morning.</p>
 
-<!-- EMAIL PREVIEW -->
-<div class="section" style="text-align:center;">
-  <div class="section-label">Email Preview</div>
-  <h2>A message they'll actually love reading</h2>
-  <p style="margin: 0 auto;">Warm, personal, and on-brand — automatically sent every birthday morning.</p>
-
-  <div class="email-preview">
-    <div class="email-header">
-      <div class="big-emoji">🎂</div>
-      <h3>Happy Birthday!</h3>
-    </div>
-    <div class="email-body">
-      <p>Dear <strong>Ahmed Raza</strong>,</p>
-      <p>Today is <em>your</em> special day, and we didn't want it to pass without letting you know how much we value you. 🎉</p>
-      <p>It's been a pleasure having you as part of the <strong>Odoo Circle</strong> family. Customers like you are the reason we love what we do every day.</p>
-      <p>As a small birthday token, feel free to reach out to us today — we'd love to make this day even more memorable for you. 🎁</p>
-      <p>Once again — <strong>Happy Birthday, Ahmed Raza!</strong> 🥳</p>
-      <div class="email-sig">
-        <p>With warm wishes,</p>
-        <p><strong>The Odoo Circle Team</strong></p>
-        <p style="color:#aaa;">info@odoocircle.com</p>
+      <div style="max-width: 460px; margin: 0 auto; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 48px rgba(135,90,123,.15); border: 1px solid #F0E8F5; text-align: left;">
+        <div style="background: linear-gradient(135deg, #875A7B, #C05080); padding: 32px; text-align: center;">
+          <div style="font-size: 56px; line-height: 1;">🎂</div>
+          <div style="color: #fff; font-size: 22px; font-weight: 700; margin-top: 10px;">Happy Birthday!</div>
+        </div>
+        <div style="background: #fff; padding: 28px;">
+          <p style="font-size: 14px; color: #2D1B4E; margin: 0 0 12px;">Dear <strong>Ahmed Raza</strong>,</p>
+          <p style="font-size: 14px; color: #8B7AA0; line-height: 1.75; margin: 0 0 12px;">Today is <em>your</em> special day, and we didn't want it to pass without letting you know how much we value you. 🎉</p>
+          <p style="font-size: 14px; color: #8B7AA0; line-height: 1.75; margin: 0 0 12px;">It's been a pleasure having you as part of the <strong style="color: #875A7B;">Odoo Circle</strong> family. Customers like you are the reason we love what we do.</p>
+          <p style="font-size: 14px; color: #8B7AA0; line-height: 1.75; margin: 0 0 18px;">Once again — <strong style="color: #2D1B4E;">Happy Birthday, Ahmed Raza!</strong> 🥳</p>
+          <div style="border-top: 1px solid #F0E8F5; padding-top: 14px;">
+            <p style="font-size: 13px; color: #8B7AA0; margin: 0 0 3px;">With warm wishes,</p>
+            <p style="font-size: 13px; font-weight: 700; color: #2D1B4E; margin: 0 0 3px;">The Odoo Circle Team</p>
+            <p style="font-size: 12px; color: #bbb; margin: 0;">info@odoocircle.com</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="divider"></div>
+  <!-- HOW IT WORKS -->
+  <div style="background: #FFF6F0; padding: 60px 40px;">
+    <div style="max-width: 700px; margin: 0 auto;">
+      <p style="font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #875A7B; margin: 0 0 10px;">Setup</p>
+      <h2 style="font-size: 32px; font-weight: 700; color: #2D1B4E; margin: 0 0 12px;">Up and running in 4 steps</h2>
+      <p style="color: #8B7AA0; font-size: 15px; margin: 0 0 32px;">No technical knowledge required after installation.</p>
 
-<!-- HOW IT WORKS -->
-<div class="section">
-  <div class="section-label">Setup</div>
-  <h2>Up and running in 4 simple steps</h2>
-  <p>No technical knowledge required after installation.</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div>
-        <h4>Install the Module</h4>
-        <p>Go to Apps, search "Customer Birthday Wisher", and click Install. Done.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div>
-        <h4>Add Birthdays to Contacts</h4>
-        <p>Open any contact record — you'll see a new Birthday field. Fill it in and save.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div>
-        <h4>Check Today's List Anytime</h4>
-        <p>Navigate to Contacts → Birthdays → Today's Birthdays to see who's celebrating.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div>
-        <h4>Emails Go Out Automatically</h4>
-        <p>Every morning the cron job runs and sends birthday greetings to all matching contacts with an email address. No manual action needed.</p>
-      </div>
+      <table style="width: 100%; border-collapse: separate; border-spacing: 0 14px;">
+        <tr><td style="background: #fff; border: 1px solid #F0E8F5; border-radius: 14px; padding: 22px 24px;">
+          <table style="width: 100%;"><tr>
+            <td style="width: 50px; vertical-align: top;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #FF6B6B, #FFB347); color: #fff; font-weight: 700; font-size: 16px; text-align: center; line-height: 38px;">1</div>
+            </td>
+            <td style="vertical-align: top;">
+              <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 5px;">Install the Module</div>
+              <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Go to Apps, search "Customer Birthday Wisher", and click Install.</div>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="background: #fff; border: 1px solid #F0E8F5; border-radius: 14px; padding: 22px 24px;">
+          <table style="width: 100%;"><tr>
+            <td style="width: 50px; vertical-align: top;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #FF6B6B, #FFB347); color: #fff; font-weight: 700; font-size: 16px; text-align: center; line-height: 38px;">2</div>
+            </td>
+            <td style="vertical-align: top;">
+              <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 5px;">Add Birthdays to Contacts</div>
+              <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Open any contact — you'll see a new Birthday field. Fill it in and save.</div>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="background: #fff; border: 1px solid #F0E8F5; border-radius: 14px; padding: 22px 24px;">
+          <table style="width: 100%;"><tr>
+            <td style="width: 50px; vertical-align: top;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #FF6B6B, #FFB347); color: #fff; font-weight: 700; font-size: 16px; text-align: center; line-height: 38px;">3</div>
+            </td>
+            <td style="vertical-align: top;">
+              <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 5px;">Check Today's List Anytime</div>
+              <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Navigate to Contacts → Birthdays → Today's Birthdays to see who's celebrating.</div>
+            </td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="background: #fff; border: 1px solid #F0E8F5; border-radius: 14px; padding: 22px 24px;">
+          <table style="width: 100%;"><tr>
+            <td style="width: 50px; vertical-align: top;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #FF6B6B, #FFB347); color: #fff; font-weight: 700; font-size: 16px; text-align: center; line-height: 38px;">4</div>
+            </td>
+            <td style="vertical-align: top;">
+              <div style="font-size: 15px; font-weight: 600; color: #2D1B4E; margin-bottom: 5px;">Emails Go Out Automatically</div>
+              <div style="font-size: 13px; color: #8B7AA0; line-height: 1.6;">Every morning the cron job sends birthday greetings to all matching contacts. No manual action needed.</div>
+            </td>
+          </tr></table>
+        </td></tr>
+      </table>
     </div>
   </div>
-</div>
 
-<!-- FOOTER -->
-<div class="footer">
-  <div class="footer-logo">Odoo <span>Circle</span></div>
-  <p>Building smart, practical Odoo addons for growing businesses.</p>
-  <div class="footer-links">
-    <a href="#">Our Apps</a>
-    <a href="#">Support</a>
-    <a href="#">Website</a>
-    <a href="#">Contact Us</a>
+  <!-- FOOTER -->
+  <div style="background: #2D1B4E; padding: 44px 40px; text-align: center;">
+    <div style="font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 8px;">Odoo <span style="color: #FFB347;">Circle</span></div>
+    <p style="color: rgba(255,255,255,.4); font-size: 13px; margin: 0 0 8px;">Building smart, practical Odoo addons for growing businesses.</p>
+    <p style="color: rgba(255,255,255,.2); font-size: 12px; margin: 0;">© 2025 Odoo Circle · All rights reserved</p>
   </div>
-  <div class="footer-copy">© 2025 Odoo Circle · All rights reserved</div>
-</div>
 
-<script>
-  // Confetti
-  const container = document.getElementById('confetti');
-  const colors = ['#FF6B6B','#FFB347','#FFD93D','#6BCB77','#4D96FF','#FF6FC8'];
-  for (let i = 0; i < 30; i++) {
-    const s = document.createElement('span');
-    s.style.cssText = `
-      left: ${Math.random()*100}%;
-      width: ${4 + Math.random()*8}px;
-      height: ${4 + Math.random()*8}px;
-      background: ${colors[Math.floor(Math.random()*colors.length)]};
-      animation-duration: ${3 + Math.random()*4}s;
-      animation-delay: ${Math.random()*5}s;
-      border-radius: ${Math.random()>.5?'50%':'2px'};
-    `;
-    container.appendChild(s);
-  }
-</script>
-</body>
-</html>
+</section>
