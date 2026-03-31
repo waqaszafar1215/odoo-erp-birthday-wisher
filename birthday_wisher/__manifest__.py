@@ -12,8 +12,8 @@ Customer Birthday Wisher
 - Automated daily email greetings
 - Birthday list in menu
     """,
-    'author': 'Your Name',
-    'website': 'https://yourwebsite.com',
+    'author': 'Odoo Circle',
+    'website': 'https://odoocircle.com',
     'license': 'OPL-1',
     'depends': ['base', 'mail', 'contacts'],
     'data': [
@@ -26,6 +26,4 @@ Customer Birthday Wisher
     'installable': True,
     'application': False,
     'auto_install': False,
-    'price': 15.00,
-    'currency': 'USD',
 }
