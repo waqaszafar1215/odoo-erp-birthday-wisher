@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="email_template_birthday_wish" model="mail.template">
+        <field name="name">Birthday Greeting</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Happy Birthday, {{ object.name }}!</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="body_html" type="html">
+            <p>Dear <t t-out="object.name"/>,</p>
+
+            <p>Today is <em>your</em> special day, and we didn't want it to pass without letting you know how much we value you.</p>
+
+            <p>It's been a pleasure having you as part of the <t t-out="user.company_id.name"/> family. Customers like you are the reason we love what we do every day.</p>
+
+            <p>Here's wishing you a day full of laughter, love, and everything that makes you smile. May this year bring you great health, happiness, and success in everything you pursue.</p>
+
+            <p>Once again — <strong>Happy Birthday, <t t-out="object.name"/>!</strong> 🥳</p>
+
+            <br/>
+            <p>With warm wishes,<br/>
+            The <t t-out="user.company_id.name"/> Team<br/>
+            <t t-out="user.company_id.phone or ''"/><br/>
+            <t t-out="user.company_id.email or ''"/>
+            </p>
+        </field>
+        <field name="auto_delete">True</field>
+    </record>
+</odoo>

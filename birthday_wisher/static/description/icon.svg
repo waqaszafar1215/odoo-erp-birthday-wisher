@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="cc"><circle cx="64" cy="64" r="60"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="64" cy="64" r="60" fill="#2D1B4E"/>
+
+  <!-- Plate -->
+  <rect x="18" y="90" width="92" height="18" rx="5" fill="#3B1F6B"/>
+
+  <!-- Bottom tier -->
+  <rect x="20" y="68" width="88" height="26" rx="5" fill="#875A7B"/>
+  <!-- Frosting drips bottom -->
+  <ellipse cx="36" cy="68" rx="7" ry="4" fill="#FFB347"/>
+  <ellipse cx="55" cy="66" rx="6" ry="4" fill="#FF6B6B"/>
+  <ellipse cx="74" cy="68" rx="7" ry="4" fill="#FFB347"/>
+  <ellipse cx="93" cy="66" rx="6" ry="4" fill="#FF6B6B"/>
+
+  <!-- Top tier -->
+  <rect x="30" y="46" width="68" height="24" rx="5" fill="#C05080"/>
+  <!-- Frosting drips top -->
+  <ellipse cx="45" cy="46" rx="6" ry="4" fill="#FFD93D"/>
+  <ellipse cx="64" cy="44" rx="6" ry="4" fill="#FF6B6B"/>
+  <ellipse cx="83" cy="46" rx="6" ry="4" fill="#FFD93D"/>
+
+  <!-- Candles -->
+  <rect x="48" y="30" width="6" height="18" rx="2" fill="#FFD93D"/>
+  <rect x="61" y="26" width="6" height="20" rx="2" fill="#FF6B6B"/>
+  <rect x="74" y="29" width="6" height="18" rx="2" fill="#6BCB77"/>
+
+  <!-- Flames -->
+  <ellipse cx="51" cy="28" rx="4" ry="6" fill="#FFB347"/>
+  <ellipse cx="51" cy="27" rx="2" ry="3" fill="#FFD93D"/>
+
+  <ellipse cx="64" cy="24" rx="4" ry="6" fill="#FF6B6B"/>
+  <ellipse cx="64" cy="23" rx="2" ry="3" fill="#FFD93D"/>
+
+  <ellipse cx="77" cy="27" rx="4" ry="6" fill="#6BCB77"/>
+  <ellipse cx="77" cy="26" rx="2" ry="3" fill="#FFD93D"/>
+
+  <!-- Stars -->
+  <circle cx="20" cy="50" r="2.5" fill="#FFD93D"/>
+  <circle cx="108" cy="55" r="2.5" fill="#FFD93D"/>
+  <circle cx="22" cy="80" r="2" fill="#FFB347"/>
+  <circle cx="106" cy="82" r="2" fill="#FFB347"/>
+
+  <!-- Heart -->
+  <path d="M96,34 C98,30 104,30 104,36 C104,41 96,47 96,47 C96,47 88,41 88,36 C88,30 94,30 96,34Z" fill="#FF6B6B"/>
+
+  <!-- Confetti -->
+  <rect x="14" y="60" width="5" height="5" rx="1" fill="#FFD93D" transform="rotate(20,16,62)"/>
+  <rect x="109" y="65" width="5" height="5" rx="1" fill="#4D96FF" transform="rotate(-15,111,67)"/>
+</svg>

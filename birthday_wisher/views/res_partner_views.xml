@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add birthday field to contact form -->
+    <record id="view_partner_form_birthday" model="ir.ui.view">
+        <field name="name">res.partner.form.birthday</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lang']" position="after">
+                <field name="birthday"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Birthday list view (Today's Birthdays) -->
+    <record id="view_partner_birthday_today_list" model="ir.ui.view">
+        <field name="name">res.partner.birthday.today.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Today's Birthdays" create="false">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="birthday"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- All birthdays list view -->
+    <record id="view_partner_birthday_list" model="ir.ui.view">
+        <field name="name">res.partner.birthday.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Customer Birthdays" create="false">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="birthday"/>
+                <field name="is_birthday_today" string="🎂 Today?"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action: Today's Birthdays -->
+    <record id="action_birthday_today" model="ir.actions.act_window">
+        <field name="name">Today's Birthdays 🎂</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_partner_birthday_today_list"/>
+        <field name="domain">[('is_birthday_today', '=', True), ('is_company', '=', False)]</field>
+        <field name="context">{'default_is_company': False}</field>
+    </record>
+
+    <!-- Action: All Birthdays -->
+    <record id="action_birthday_all" model="ir.actions.act_window">
+        <field name="name">All Birthdays</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_partner_birthday_list"/>
+        <field name="domain">[('birthday', '!=', False), ('is_company', '=', False)]</field>
+        <field name="context">{'default_is_company': False}</field>
+    </record>
+
+</odoo>

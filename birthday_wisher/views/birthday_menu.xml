@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Top-level menu under Contacts app -->
+    <menuitem id="menu_birthday_root"
+              name="Birthdays 🎂"
+              parent="contacts.menu_contacts"
+              sequence="50"/>
+
+    <menuitem id="menu_birthday_today"
+              name="Today's Birthdays"
+              parent="menu_birthday_root"
+              action="birthday_wisher.action_birthday_today"
+              sequence="10"/>
+
+    <menuitem id="menu_birthday_all"
+              name="All Birthdays"
+              parent="menu_birthday_root"
+              action="birthday_wisher.action_birthday_all"
+              sequence="20"/>
+
+</odoo>
