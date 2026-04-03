@@ -2,6 +2,7 @@
 from odoo import api, fields, models
 import logging
 from datetime import date
+import email
 
 _logger = logging.getLogger(__name__)
 
