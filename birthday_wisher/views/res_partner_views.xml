@@ -13,32 +13,32 @@
         </field>
     </record>
 
-    <!-- Birthday list view (Today's Birthdays) -->
-    <record id="view_partner_birthday_today_list" model="ir.ui.view">
-        <field name="name">res.partner.birthday.today.list</field>
+    <!-- Birthday tree view (Today's Birthdays) -->
+    <record id="view_partner_birthday_today_tree" model="ir.ui.view">
+        <field name="name">res.partner.birthday.today.tree</field>
         <field name="model">res.partner</field>
         <field name="arch" type="xml">
-            <list string="Today's Birthdays" create="false">
+            <tree string="Today's Birthdays" create="false">
                 <field name="name"/>
                 <field name="email"/>
                 <field name="phone"/>
                 <field name="birthday"/>
-            </list>
+            </tree>
         </field>
     </record>
 
-    <!-- All birthdays list view -->
-    <record id="view_partner_birthday_list" model="ir.ui.view">
-        <field name="name">res.partner.birthday.list</field>
+    <!-- All birthdays tree view -->
+    <record id="view_partner_birthday_tree" model="ir.ui.view">
+        <field name="name">res.partner.birthday.tree</field>
         <field name="model">res.partner</field>
         <field name="arch" type="xml">
-            <list string="Customer Birthdays" create="false">
+            <tree string="Customer Birthdays" create="false">
                 <field name="name"/>
                 <field name="email"/>
                 <field name="phone"/>
                 <field name="birthday"/>
                 <field name="is_birthday_today" string="🎂 Today?"/>
-            </list>
+            </tree>
         </field>
     </record>
 
@@ -46,8 +46,8 @@
     <record id="action_birthday_today" model="ir.actions.act_window">
         <field name="name">Today's Birthdays 🎂</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">list,form</field>
-        <field name="view_id" ref="view_partner_birthday_today_list"/>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_partner_birthday_today_tree"/>
         <field name="domain">[('is_birthday_today', '=', True), ('is_company', '=', False)]</field>
         <field name="context">{'default_is_company': False}</field>
     </record>
@@ -56,8 +56,8 @@
     <record id="action_birthday_all" model="ir.actions.act_window">
         <field name="name">All Birthdays</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">list,form</field>
-        <field name="view_id" ref="view_partner_birthday_list"/>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_partner_birthday_tree"/>
         <field name="domain">[('birthday', '!=', False), ('is_company', '=', False)]</field>
         <field name="context">{'default_is_company': False}</field>
     </record>
